@@ -1,0 +1,141 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast) + Neon Accents for Science Theme",
+  "brand": {
+    "name": "FiziMate",
+    "description": "Educational physics website for Romanian 11th grade students.",
+    "tone": "Approachable, scientific, clear, and professional",
+    "target_audience": "11th-grade high school students (17 years old) in Romania."
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#2563EB",
+      "foreground": "#FFFFFF",
+      "hover": "#1D4ED8"
+    },
+    "secondary": {
+      "DEFAULT": "#06B6D4",
+      "foreground": "#FFFFFF",
+      "hover": "#0891B2"
+    },
+    "accent": {
+      "DEFAULT": "#0EA5E9",
+      "foreground": "#FFFFFF",
+      "glow": "rgba(6, 182, 212, 0.5)"
+    },
+    "background": {
+      "DEFAULT": "#FFFFFF",
+      "subtle": "#F8FAFC",
+      "card": "#FFFFFF",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8"
+    },
+    "border": {
+      "DEFAULT": "#E2E8F0",
+      "focus": "#3B82F6"
+    }
+  },
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "Manrope, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "scales": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0F172A]",
+      "h2": "text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A]",
+      "h3": "text-xl md:text-2xl font-semibold text-[#0F172A]",
+      "h4": "text-lg md:text-xl font-semibold text-[#0F172A]",
+      "body": "text-base leading-relaxed text-[#475569]",
+      "body_small": "text-sm leading-relaxed text-[#475569]",
+      "button": "text-base font-semibold",
+      "formula": "text-lg font-mono tracking-wide text-[#2563EB]"
+    }
+  },
+  "layout_and_spacing": {
+    "container_max_width": "max-w-7xl mx-auto",
+    "section_padding": "py-16 md:py-24",
+    "card_padding": "p-6 md:p-8",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-6",
+    "border_radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-full",
+      "image": "rounded-3xl",
+      "pill": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors rounded-full px-6 py-3 font-semibold shadow-md hover:shadow-lg focus:ring-2 focus:ring-[#3B82F6]",
+      "summary_quick_learn": "border-2 border-[#06B6D4] text-[#06B6D4] bg-transparent hover:bg-[#06B6D4] hover:text-white transition-all duration-300 shadow-[0_0_10px_rgba(6,182,212,0.3)] hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] rounded-full px-6 py-3 font-semibold flex items-center gap-2",
+      "secondary": "bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] hover:bg-[#E2E8F0] transition-colors rounded-full px-6 py-3 font-semibold"
+    },
+    "cards": {
+      "chapter_card": "bg-white rounded-2xl p-8 border border-[#E2E8F0] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col gap-4",
+      "formula_card": "bg-[#F8FAFC] border-l-4 border-[#2563EB] p-6 rounded-r-2xl font-mono text-lg overflow-x-auto",
+      "experiment_card": "bg-white rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm flex flex-col"
+    },
+    "navigation": {
+      "header": "fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-[#E2E8F0] transition-all",
+      "links": "text-[#475569] hover:text-[#2563EB] font-medium transition-colors"
+    }
+  },
+  "icons_library": "lucide-react",
+  "motion_and_interactions": {
+    "library": "framer-motion",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -10 },
+      "transition": { "duration": 0.3, "ease": "easeOut" }
+    },
+    "stagger_children": {
+      "hidden": { "opacity": 0 },
+      "show": {
+        "opacity": 1,
+        "transition": { "staggerChildren": 0.1 }
+      }
+    }
+  },
+  "media": {
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/3d58bb8b31213e6758c81d6b83c6dac156df522438781204f440fd295c58aba7.png",
+        "alt": "Abstract physics kinetic molecular theory concept",
+        "usage": "Hero section background on Home page, slightly faded to allow text readability"
+      },
+      "thermodynamics": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/ffc375a4024d2cfb47ab8fdb13f7e7c3eb2ee91e935b37099c8b7b82d4614472.png",
+        "alt": "Thermodynamics heat transfer concept",
+        "usage": "Thumbnail/Header for Thermodynamics Chapter"
+      },
+      "electrostatics": {
+        "url": "https://images.pexels.com/photos/33574489/pexels-photo-33574489.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Plasma ball emitting colorful electric discharges",
+        "usage": "Thumbnail/Header for Electrostatics Chapter"
+      },
+      "electric_current": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/b65c8db0d7ff5f3975ab0ec78b4a0c02ac1d976aa63a61489de97853476ffd37.png",
+        "alt": "Glowing electrical circuit pathways",
+        "usage": "Thumbnail/Header for Electric Current Chapter"
+      },
+      "student_learning": {
+        "url": "https://images.pexels.com/photos/9158999/pexels-photo-9158999.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Student studying on laptop in library",
+        "usage": "About/Importance of Physics section"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind CSS for all styling and ensure mobile responsiveness.",
+    "Do NOT use 'Inter' font for headings; stick to Outfit.",
+    "Implement the 'Learn Quick' (Rezumat) button prominently in each lesson with the glowing neon cyan styling defined in components.buttons.summary_quick_learn.",
+    "Use lucide-react icons for each chapter card (e.g., Zap for electricity, Flame for thermodynamics).",
+    "Organize equations/formulas using clear mono-spaced blocks (formula_card styling).",
+    "Ensure the hero image has a solid light overlay (e.g., bg-white/60 or bg-white/80) so the dark text is perfectly legible on top of it.",
+    "Add 'data-testid' to all interactive elements for testing (e.g., data-testid='chapter-thermodynamics-card', data-testid='learn-quick-button').",
+    "Implement simple client-side progress tracking (e.g., mark lesson as completed) via localStorage."
+  ]
+}
