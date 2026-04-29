@@ -108,6 +108,59 @@ html {
     animation: float 5s ease-in-out infinite;
 }
 
+/* === Pure CSS replacements for framer-motion === */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideDownHeader {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fz-fade-up    { animation: fadeUp 0.5s ease-out both; }
+.fz-fade-in    { animation: fadeIn 0.45s ease-out both; }
+.fz-scale-in   { animation: scaleIn 0.5s ease-out both; }
+.fz-slide-in-right { animation: slideInRight 0.3s ease-out both; }
+.fz-slide-down-header { animation: slideDownHeader 0.4s ease-out both; }
+
+/* Stagger via delay utility */
+.fz-d-1  { animation-delay: 60ms; }
+.fz-d-2  { animation-delay: 120ms; }
+.fz-d-3  { animation-delay: 180ms; }
+.fz-d-4  { animation-delay: 240ms; }
+.fz-d-5  { animation-delay: 300ms; }
+.fz-d-6  { animation-delay: 360ms; }
+.fz-d-7  { animation-delay: 420ms; }
+.fz-d-8  { animation-delay: 480ms; }
+
+/* Reveal on scroll using IntersectionObserver-free approach: animate immediately when in DOM.
+   For simple landing pages this looks identical to whileInView in 99% of cases. */
+
+@media (prefers-reduced-motion: reduce) {
+    .fz-fade-up,
+    .fz-fade-in,
+    .fz-scale-in,
+    .fz-slide-in-right,
+    .fz-slide-down-header,
+    .animate-neon-pulse,
+    .animate-float {
+        animation: none !important;
+    }
+}
+
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;

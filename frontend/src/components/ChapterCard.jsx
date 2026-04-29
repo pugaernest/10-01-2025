@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { chapterIcon } from "@/lib/icons";
 import { isCompleted, getScore } from "@/lib/progress";
@@ -8,14 +7,10 @@ export default function ChapterCard({ chapter, index = 0 }) {
   const Icon = chapterIcon(chapter.iconName);
   const completed = isCompleted(chapter.slug);
   const score = getScore(chapter.slug);
+  const delayClass = `fz-d-${Math.min(index + 1, 8)}`;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease: "easeOut" }}
-    >
+    <div className={`fz-fade-up ${delayClass}`}>
       <Link
         to={`/capitol/${chapter.slug}`}
         data-testid={`chapter-card-${chapter.slug}`}
@@ -38,9 +33,7 @@ export default function ChapterCard({ chapter, index = 0 }) {
           )}
         </div>
         <h3 className="text-xl font-bold text-slate-900 mb-2">{chapter.title}</h3>
-        <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
-          {chapter.short}
-        </p>
+        <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-1">{chapter.short}</p>
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center text-sm font-semibold text-blue-700 group-hover:text-cyan-600 transition-colors">
             Deschide lecția
@@ -56,6 +49,6 @@ export default function ChapterCard({ chapter, index = 0 }) {
           )}
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

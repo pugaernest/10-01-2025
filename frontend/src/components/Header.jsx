@@ -1,13 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Atom, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const links = [
   { to: "/", label: "Acasă", end: true },
@@ -33,11 +28,8 @@ export default function Header() {
   }, [location.pathname]);
 
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.4 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header
+      className={`fz-slide-down-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm"
           : "bg-white/60 backdrop-blur-md border-b border-transparent"
@@ -45,19 +37,13 @@ export default function Header() {
       data-testid="site-header"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-2 group"
-          data-testid="logo-link"
-        >
+        <Link to="/" className="flex items-center gap-2 group" data-testid="logo-link">
           <span className="relative inline-flex w-10 h-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md group-hover:shadow-cyan-300 transition-all">
             <Atom className="w-5 h-5" />
             <span className="absolute -inset-1 rounded-xl bg-cyan-400/30 blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
           </span>
           <div className="leading-tight">
-            <div className="font-extrabold text-lg tracking-tight text-slate-900">
-              FiziMate
-            </div>
+            <div className="font-extrabold text-lg tracking-tight text-slate-900">FiziMate</div>
             <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-600 font-semibold">
               Fizică · Clasa XI
             </div>
@@ -73,9 +59,7 @@ export default function Header() {
               data-testid={`nav-${l.label.toLowerCase()}`}
               className={({ isActive }) =>
                 `px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                  isActive
-                    ? "text-blue-700 bg-blue-50"
-                    : "text-slate-600 hover:text-blue-700 hover:bg-slate-50"
+                  isActive ? "text-blue-700 bg-blue-50" : "text-slate-600 hover:text-blue-700 hover:bg-slate-50"
                 }`
               }
             >
@@ -95,12 +79,7 @@ export default function Header() {
         <div className="md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                data-testid="mobile-menu-trigger"
-                className="rounded-full"
-              >
+              <Button variant="ghost" size="icon" data-testid="mobile-menu-trigger" className="rounded-full">
                 {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </Button>
             </SheetTrigger>
@@ -114,9 +93,7 @@ export default function Header() {
                     data-testid={`mobile-nav-${l.label.toLowerCase()}`}
                     className={({ isActive }) =>
                       `px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
-                        isActive
-                          ? "text-blue-700 bg-blue-50"
-                          : "text-slate-700 hover:bg-slate-100"
+                        isActive ? "text-blue-700 bg-blue-50" : "text-slate-700 hover:bg-slate-100"
                       }`
                     }
                   >
@@ -133,6 +110,6 @@ export default function Header() {
           </Sheet>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }
