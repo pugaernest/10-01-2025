@@ -1,158 +1,1565 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta name="description" content="FiziMate — fizica de clasa a 11-a explicată simplu: teorie, formule, experimente și quiz-uri." />
+    <title>FiziMate · Fizică pentru clasa a XI-a</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      /* ============ RESET & BASE ============ */
+      *,*::before,*::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: 'Manrope', system-ui, sans-serif;
+        color: #0F172A;
+        background: #FFFFFF;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      h1,h2,h3,h4,h5 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; margin: 0; color: #0F172A; }
+      p { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; height: auto; }
+      ::selection { background: #06B6D4; color: #fff; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+      /* ============ HEADER ============ */
+      .header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+        background: rgba(255,255,255,0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid #E2E8F0;
+        animation: slideDown .4s ease-out both;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; }
+      .logo-mark {
+        width: 40px; height: 40px; border-radius: 12px;
+        background: linear-gradient(135deg,#2563EB,#06B6D4);
+        color: #fff; display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+        font-weight: 800;
+      }
+      .logo-text { line-height: 1.1; }
+      .logo-name { font-family: 'Outfit'; font-weight: 800; font-size: 18px; }
+      .logo-sub { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #06B6D4; font-weight: 700; }
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+      .nav { display: flex; align-items: center; gap: 4px; }
+      .nav a {
+        padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        color: #475569; transition: all .2s;
+      }
+      .nav a:hover { color: #1D4ED8; background: #F1F5F9; }
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <a
-            id="emergent-badge"
-            target="_blank"
-            href="https://app.emergent.sh/?utm_source=emergent-badge"
-            style="
-                display: inline-flex !important;
-                box-sizing: border-box;
-                width: 178px;
-                height: 40px;
-                padding: 8px 12px 8px 12px;
-                align-items: center !important;
-                gap: 8px;
-                border-radius: 50px !important;
-                background: #000 !important;
-                position: fixed !important;
-                bottom: 16px;
-                right: 16px;
-                text-decoration: none;
-                font-family: -apple-system, BlinkMacSystemFont,
-                    &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell,
-                    &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;,
-                    sans-serif !important;
-                font-size: 12px !important;
-                z-index: 9999 !important;
-            "
-        >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
-            </svg>
-            <p
-                style="
-                    color: #FFF !important;
-                    font-family: 'Inter', sans-serif !important;
-                    font-size: 13px !important;
-                    font-style: normal !important;
-                    font-weight: 600 !important;
-                    line-height: 20px !important;
-                    margin: 0 !important;
-                    white-space: nowrap !important;
-                "
-            >
-                Made with Emergent
-            </p>
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+        border: 2px solid transparent; cursor: pointer; transition: all .25s;
+        font-family: inherit; text-decoration: none;
+      }
+      .btn-primary { background: #2563EB; color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,.25); }
+      .btn-primary:hover { background: #1D4ED8; box-shadow: 0 12px 28px rgba(37,99,235,.35); transform: translateY(-1px); }
+      .btn-outline {
+        background: transparent; color: #06B6D4; border-color: #06B6D4;
+        box-shadow: 0 0 14px rgba(6,182,212,.25);
+      }
+      .btn-outline:hover { background: #06B6D4; color: #fff; box-shadow: 0 0 26px rgba(6,182,212,.6); }
+      .btn-ghost { background: #F1F5F9; color: #0F172A; }
+      .btn-ghost:hover { background: #E2E8F0; }
+
+      /* Mobile menu via checkbox hack (no JS) */
+      .menu-toggle { display: none; }
+      .menu-toggle-label {
+        display: none;
+        width: 44px; height: 44px; border-radius: 999px;
+        align-items: center; justify-content: center; cursor: pointer;
+        color: #0F172A;
+      }
+      .menu-toggle-label:hover { background: #F1F5F9; }
+      .hamburger { width: 22px; height: 2px; background: currentColor; position: relative; }
+      .hamburger::before, .hamburger::after {
+        content: ''; position: absolute; left: 0; width: 22px; height: 2px; background: currentColor;
+        transition: transform .25s, top .25s;
+      }
+      .hamburger::before { top: -7px; }
+      .hamburger::after  { top: 7px; }
+
+      @media (max-width: 860px) {
+        .nav, .header .btn-primary { display: none; }
+        .menu-toggle-label { display: inline-flex; }
+        .menu-toggle:checked ~ .header-inner .hamburger { background: transparent; }
+        .menu-toggle:checked ~ .header-inner .hamburger::before { top: 0; transform: rotate(45deg); }
+        .menu-toggle:checked ~ .header-inner .hamburger::after  { top: 0; transform: rotate(-45deg); }
+        .menu-toggle:checked ~ .mobile-nav { transform: translateX(0); }
+        .mobile-nav {
+          position: fixed; top: 76px; right: 0; bottom: 0; width: 280px;
+          background: #fff; border-left: 1px solid #E2E8F0;
+          padding: 24px; display: flex; flex-direction: column; gap: 8px;
+          transform: translateX(110%); transition: transform .3s ease-out;
+          box-shadow: -10px 0 30px rgba(15,23,42,.1);
+          z-index: 49;
+        }
+        .mobile-nav a {
+          padding: 14px 16px; border-radius: 12px; font-weight: 600; color: #1F2937;
+        }
+        .mobile-nav a:hover { background: #F1F5F9; color: #1D4ED8; }
+      }
+      @media (min-width: 861px) {
+        .mobile-nav { display: none; }
+      }
+
+      /* ============ DECORATIVE BACKGROUNDS ============ */
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .text-gradient {
+        background: linear-gradient(120deg,#2563EB,#06B6D4);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+
+      /* ============ HERO ============ */
+      main { padding-top: 76px; }
+      .hero { position: relative; padding: 60px 0 90px; }
+      .hero::before {
+        content: ''; position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+      }
+      .hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 14px; border-radius: 999px;
+        background: #ECFEFF; border: 1px solid #A5F3FC; color: #0E7490;
+        font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        animation: fadeUp .5s ease-out both;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1.05;
+        margin-top: 18px; animation: fadeUp .6s ease-out both;
+      }
+      .hero p.lead {
+        margin-top: 22px; max-width: 600px; color: #475569; font-size: 18px; line-height: 1.65;
+        animation: fadeUp .65s .1s ease-out both;
+      }
+      .hero-ctas { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .65s .2s ease-out both; }
+      .stats { margin-top: 44px; display: grid; grid-template-columns: repeat(3, max-content); gap: 36px; animation: fadeUp .65s .3s ease-out both; }
+      .stats .num { font-size: 28px; font-weight: 800; }
+      .stats .lbl { font-size: 12px; color: #64748B; margin-top: 2px; }
+
+      .hero-card {
+        position: relative; border-radius: 28px; overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(15,23,42,.25);
+        border: 1px solid #E2E8F0; background: #fff;
+        animation: scaleIn .6s .15s ease-out both;
+      }
+      .hero-card::before {
+        content: ''; position: absolute; inset: -16px;
+        background: linear-gradient(135deg, rgba(37,99,235,.4), rgba(6,182,212,.4));
+        filter: blur(40px); z-index: -1; border-radius: 36px;
+      }
+      .hero-card img { width: 100%; height: 420px; object-fit: cover; }
+      .hero-card .overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(255,255,255,.85), transparent 50%);
+      }
+      .hero-card .badge {
+        position: absolute; left: 18px; right: 18px; bottom: 18px;
+        display: flex; align-items: center; gap: 12px;
+        background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+        border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px;
+        box-shadow: 0 10px 30px rgba(15,23,42,.08);
+      }
+      .badge .ico {
+        width: 40px; height: 40px; border-radius: 12px;
+        background: linear-gradient(135deg,#2563EB,#06B6D4); color:#fff;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .badge .ttl { font-weight: 700; font-size: 14px; }
+      .badge .sub { color: #64748B; font-size: 12px; }
+
+      /* ============ SECTIONS ============ */
+      .section { padding: 80px 0; }
+      .section-alt { background: #F8FAFC; border-block: 1px solid #E2E8F0; }
+      .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #06B6D4; }
+      .section-title { font-size: clamp(28px,4vw,40px); font-weight: 800; margin-top: 12px; max-width: 720px; }
+      .section-lead { color: #475569; font-size: 18px; margin-top: 14px; max-width: 720px; line-height: 1.65; }
+
+      /* Features grid */
+      .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; }
+      @media (max-width: 1000px) { .features { grid-template-columns: repeat(2,1fr); } }
+      @media (max-width: 560px)  { .features { grid-template-columns: 1fr; } }
+      .feature {
+        background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 24px;
+        transition: all .25s;
+        animation: fadeUp .5s ease-out both;
+      }
+      .feature:nth-child(1) { animation-delay: 60ms; }
+      .feature:nth-child(2) { animation-delay: 120ms; }
+      .feature:nth-child(3) { animation-delay: 180ms; }
+      .feature:nth-child(4) { animation-delay: 240ms; }
+      .feature:hover { border-color: #A5F3FC; box-shadow: 0 12px 30px rgba(15,23,42,.08); transform: translateY(-2px); }
+      .feature .ico {
+        width: 44px; height: 44px; border-radius: 12px;
+        background: #DBEAFE; color: #1D4ED8;
+        display: inline-flex; align-items: center; justify-content: center;
+        margin-bottom: 14px; font-weight: 700;
+      }
+      .feature h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+      .feature p { color: #475569; font-size: 14px; }
+
+      /* Chapter cards grid */
+      .chapters-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 36px; }
+      @media (max-width: 1000px) { .chapters-grid { grid-template-columns: repeat(2,1fr); } }
+      @media (max-width: 640px)  { .chapters-grid { grid-template-columns: 1fr; } }
+      .chap-card {
+        display: flex; flex-direction: column; gap: 14px;
+        background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; padding: 28px;
+        transition: all .3s; cursor: pointer;
+        animation: fadeUp .5s ease-out both;
+      }
+      .chap-card:hover { transform: translateY(-4px); border-color: #A5F3FC; box-shadow: 0 24px 40px -10px rgba(15,23,42,.12); }
+      .chap-card .ico-lg {
+        width: 56px; height: 56px; border-radius: 16px; color: #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 22px; font-weight: 800;
+        box-shadow: 0 10px 24px rgba(37,99,235,.18);
+      }
+      .ico-blue   { background: linear-gradient(135deg,#3B82F6,#06B6D4); }
+      .ico-orange { background: linear-gradient(135deg,#F97316,#F43F5E); }
+      .ico-sky    { background: linear-gradient(135deg,#0EA5E9,#2563EB); }
+      .ico-cyan   { background: linear-gradient(135deg,#06B6D4,#2563EB); }
+      .ico-amber  { background: linear-gradient(135deg,#FACC15,#F59E0B); }
+      .chap-card h3 { font-size: 19px; font-weight: 700; }
+      .chap-card p  { color: #475569; font-size: 14px; flex: 1; }
+      .chap-card .more {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-weight: 700; color: #1D4ED8; font-size: 14px;
+      }
+      .chap-card:hover .more { color: #0E7490; }
+      .chap-card .more::after { content: "→"; transition: transform .25s; }
+      .chap-card:hover .more::after { transform: translateX(4px); }
+
+      /* How-it-works */
+      .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 40px; }
+      @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+      .step {
+        background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; padding: 28px;
+        position: relative; box-shadow: 0 6px 18px rgba(15,23,42,.04);
+        animation: fadeUp .55s ease-out both;
+      }
+      .step:nth-child(2) { animation-delay: 100ms; }
+      .step:nth-child(3) { animation-delay: 180ms; }
+      .step .num {
+        font-size: 44px; font-weight: 800; line-height: 1;
+        background: linear-gradient(120deg,#2563EB,#06B6D4);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        margin-bottom: 12px;
+      }
+      .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+      .step p  { color: #475569; font-size: 14px; }
+
+      /* ============ CHAPTER PAGES (anchored sections) ============ */
+      .chapter {
+        padding: 80px 0; border-top: 1px solid #E2E8F0; scroll-margin-top: 90px;
+      }
+      .chapter:nth-of-type(even) { background: #F8FAFC; }
+      .chapter-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+      @media (max-width: 900px) { .chapter-hero { grid-template-columns: 1fr; } }
+      .chapter-hero .ico-lg { margin-bottom: 16px; }
+      .chapter-hero h2 { font-size: clamp(28px,4vw,44px); font-weight: 800; line-height: 1.1; }
+      .chapter-hero .lead { color: #475569; margin-top: 14px; font-size: 17px; line-height: 1.6; }
+      .chapter-img { border-radius: 24px; overflow: hidden; border: 1px solid #E2E8F0; box-shadow: 0 30px 60px -25px rgba(15,23,42,.25); position: relative; }
+      .chapter-img::before { content:''; position:absolute; inset:-12px; background: linear-gradient(135deg, rgba(37,99,235,.3), rgba(6,182,212,.3)); filter: blur(28px); z-index:-1; border-radius:32px; }
+      .chapter-img img { width: 100%; height: 320px; object-fit: cover; }
+
+      .chapter-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* Quick summary via <details> */
+      details.summary {
+        margin-top: 26px; background: #ECFEFF; border: 1px solid #A5F3FC; border-radius: 18px;
+        padding: 16px 20px;
+      }
+      details.summary[open] { padding-bottom: 22px; }
+      details.summary summary {
+        list-style: none; cursor: pointer; font-weight: 700; color: #0E7490;
+        display: flex; align-items: center; gap: 10px;
+      }
+      details.summary summary::-webkit-details-marker { display: none; }
+      details.summary summary::after {
+        content: '+'; margin-left: auto; font-size: 22px; font-weight: 700; color: #0E7490;
+        transition: transform .25s;
+      }
+      details.summary[open] summary::after { content: '−'; }
+      details.summary ol { margin: 14px 0 0 0; padding-left: 22px; color: #0F172A; }
+      details.summary ol li { margin-bottom: 8px; }
+
+      /* Tabs via radio inputs (CSS only) */
+      .tabs { margin-top: 40px; }
+      .tabs input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+      .tab-labels {
+        display: inline-flex; flex-wrap: wrap; gap: 6px;
+        background: #F1F5F9; padding: 6px; border-radius: 999px; margin-bottom: 26px;
+      }
+      .tab-labels label {
+        padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
+        color: #475569; cursor: pointer; transition: all .2s;
+      }
+      .tab-panel { display: none; animation: fadeUp .35s ease-out both; }
+
+      /* Show panel when its radio is checked */
+      .tabs input[id$="-theory"]:checked       ~ .tab-labels label[for$="-theory"],
+      .tabs input[id$="-formulas"]:checked     ~ .tab-labels label[for$="-formulas"],
+      .tabs input[id$="-experiments"]:checked  ~ .tab-labels label[for$="-experiments"] {
+        background: #fff; color: #0F172A; box-shadow: 0 4px 10px rgba(15,23,42,.06);
+      }
+      .tabs input[id$="-theory"]:checked       ~ #panel-theory,
+      .tabs input[id$="-formulas"]:checked     ~ #panel-formulas,
+      .tabs input[id$="-experiments"]:checked  ~ #panel-experiments { display: block; }
+
+      .theory-grid { display: grid; gap: 16px; }
+      .theory-card {
+        background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px;
+        transition: box-shadow .25s;
+      }
+      .theory-card:hover { box-shadow: 0 12px 28px rgba(15,23,42,.06); }
+      .theory-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+      .theory-card p  { color: #475569; font-size: 15px; line-height: 1.65; }
+
+      .formulas-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+      @media (max-width: 720px) { .formulas-grid { grid-template-columns: 1fr; } }
+      .formula {
+        background: #F8FAFC; border-left: 4px solid #2563EB; border-radius: 0 16px 16px 0;
+        padding: 18px 22px;
+      }
+      .formula .tex {
+        font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #1D4ED8;
+        word-break: break-word;
+      }
+      .formula .note { color: #64748B; font-size: 13px; margin-top: 6px; }
+
+      .experiments-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+      @media (max-width: 720px) { .experiments-grid { grid-template-columns: 1fr; } }
+      .exp {
+        background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px;
+        transition: all .25s;
+      }
+      .exp:hover { box-shadow: 0 12px 28px rgba(15,23,42,.06); transform: translateY(-2px); }
+      .exp .lab {
+        width: 38px; height: 38px; border-radius: 12px; background: #ECFEFF; color: #0E7490;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .exp h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+      .exp p  { color: #475569; font-size: 14px; line-height: 1.65; }
+
+      /* QUIZ — pure CSS via radio inputs */
+      .quiz {
+        margin-top: 60px; padding: 32px; background: #fff;
+        border: 1px solid #E2E8F0; border-radius: 24px;
+        box-shadow: 0 12px 30px rgba(15,23,42,.05);
+      }
+      .quiz h3 {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 22px; font-weight: 800;
+      }
+      .quiz h3::before {
+        content: '?'; width: 36px; height: 36px; border-radius: 12px;
+        background: linear-gradient(135deg,#2563EB,#06B6D4); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+      }
+      .quiz-q { margin-top: 24px; }
+      .quiz-q h4 {
+        font-size: 16px; font-weight: 700; margin-bottom: 14px;
+        display: flex; gap: 10px;
+      }
+      .quiz-q h4::before {
+        content: counter(qi); counter-increment: qi;
+        flex-shrink: 0; width: 26px; height: 26px; border-radius: 999px;
+        background: #F1F5F9; color: #1D4ED8; font-weight: 800; font-size: 13px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .quiz-form { counter-reset: qi; }
+      .quiz-options { display: grid; gap: 10px; }
+      .quiz-options label {
+        display: flex; align-items: center; gap: 12px; cursor: pointer;
+        padding: 12px 16px; border-radius: 14px;
+        border: 2px solid #E2E8F0; background: #fff;
+        font-weight: 500; transition: all .2s;
+        position: relative;
+      }
+      .quiz-options label .opt-letter {
+        flex-shrink: 0; width: 26px; height: 26px; border-radius: 999px;
+        border: 2px solid #CBD5E1; color: #64748B;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 12px;
+      }
+      .quiz-options input[type="radio"] { position: absolute; opacity: 0; }
+      .quiz-options label:hover { border-color: #93C5FD; background: #F8FAFC; }
+      /* Selected (any) */
+      .quiz-options input:checked + label { border-color: #2563EB; background: #EFF6FF; }
+      .quiz-options input:checked + label .opt-letter { background:#2563EB; color:#fff; border-color:#2563EB; }
+      /* Correct option when selected */
+      .quiz-options input.correct:checked + label { border-color: #10B981; background: #ECFDF5; }
+      .quiz-options input.correct:checked + label .opt-letter { background: #10B981; border-color:#10B981; color:#fff; }
+      .quiz-options input.correct:checked + label::after {
+        content: '✓ Corect'; margin-left: auto; font-size: 12px; font-weight: 800; color: #059669;
+      }
+      /* Wrong option when selected */
+      .quiz-options input.wrong:checked + label { border-color: #F43F5E; background: #FFF1F2; }
+      .quiz-options input.wrong:checked + label .opt-letter { background: #F43F5E; border-color:#F43F5E; color:#fff; }
+      .quiz-options input.wrong:checked + label::after {
+        content: '✗ Greșit'; margin-left: auto; font-size: 12px; font-weight: 800; color: #BE123C;
+      }
+      /* Explanation appears only when an option is checked */
+      .quiz-explain { display: none; margin-top: 12px; padding: 14px 18px; border-radius: 14px; font-size: 14px; line-height: 1.6; }
+      .quiz-q:has(input.correct:checked) .quiz-explain { display: block; background:#ECFDF5; color:#065F46; border-left: 4px solid #10B981; }
+      .quiz-q:has(input.wrong:checked)   .quiz-explain { display: block; background:#FEF3C7; color:#92400E; border-left: 4px solid #F59E0B; }
+
+      /* Reset link (CSS-only via :target) */
+      .quiz-reset {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 20px;
+        font-weight: 700; color: #1D4ED8; font-size: 14px;
+      }
+      .quiz-reset:hover { color: #06B6D4; }
+
+      /* ============ FOOTER ============ */
+      .footer { background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 50px 0 24px; margin-top: 0; }
+      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; }
+      @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; } }
+      .footer h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+      .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+      .footer ul a { color: #475569; }
+      .footer ul a:hover { color: #1D4ED8; }
+      .footer-copy { text-align: center; color: #94A3B8; font-size: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid #E2E8F0; }
+
+      /* ============ ANIMATIONS ============ */
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes scaleIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+      @keyframes slideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+
+      /* Hide React mount point — visible content lives in static markup */
+      #root { display: none; }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HEADER ================= -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#acasa" class="logo" aria-label="FiziMate acasă">
+          <span class="logo-mark">⚛</span>
+          <span class="logo-text">
+            <span class="logo-name">FiziMate</span>
+            <span class="logo-sub">Fizică · Clasa XI</span>
+          </span>
         </a>
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
+
+        <nav class="nav" aria-label="Navigare principală">
+          <a href="#acasa">Acasă</a>
+          <a href="#capitole">Capitole</a>
+          <a href="#formule">Formule</a>
+          <a href="#experimente">Experimente</a>
+        </nav>
+
+        <a href="#capitole" class="btn btn-primary">Începe să înveți</a>
+
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Deschide meniul">
+          <span class="hamburger"></span>
+        </label>
+      </div>
+      <nav class="mobile-nav" aria-label="Meniu mobil">
+        <a href="#acasa">Acasă</a>
+        <a href="#capitole">Capitole</a>
+        <a href="#formule">Formule</a>
+        <a href="#experimente">Experimente</a>
+        <a href="#capitole" class="btn btn-primary" style="margin-top:14px;">Începe să înveți</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="acasa" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="pill">✦ Pregătire pentru clasa a XI-a</span>
+            <h1>Fizica devine <span class="text-gradient">simplă</span>,<br/>când o înveți cu ritm.</h1>
+            <p class="lead">FiziMate este platforma ta de fizică pentru liceu — teorie clară, formule la-ndemână, experimente reale și quiz-uri care îți arată unde stai. Învață-ți capitolele și pregătește-te de teste cu încredere.</p>
+            <div class="hero-ctas">
+              <a href="#capitole" class="btn btn-primary">Explorează capitolele →</a>
+              <a href="#cap-cinetica" class="btn btn-outline">💡 Învață rapid</a>
+            </div>
+            <div class="stats">
+              <div><div class="num">5</div><div class="lbl">Capitole esențiale</div></div>
+              <div><div class="num">25+</div><div class="lbl">Formule cheie</div></div>
+              <div><div class="num">20</div><div class="lbl">Întrebări quiz</div></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/3d58bb8b31213e6758c81d6b83c6dac156df522438781204f440fd295c58aba7.png" alt="Concept fizică - teoria cinetico-moleculară" />
+            <div class="overlay"></div>
+            <a href="#cap-cinetica" class="badge">
+              <span class="ico">⚛</span>
+              <span style="flex:1">
+                <span class="ttl">Teoria cinetico-moleculară</span>
+                <br/><span class="sub">Începe de la fundamente · ~12 min</span>
+              </span>
+              <span style="color:#06B6D4;font-weight:800">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DE CE FIZICA ================= -->
+      <section class="section section-alt">
+        <div class="container">
+          <span class="eyebrow">De ce contează fizica</span>
+          <h2 class="section-title">Înțelegi cum funcționează lumea — <span class="text-gradient">de la atom la fulger.</span></h2>
+          <p class="section-lead">Frigiderul, telefonul, motorul mașinii, becul — toate funcționează datorită legilor fizicii pe care le studiezi în clasa a 11-a. Fiecare capitol de aici îți arată legătura clară între teorie și viața de zi cu zi.</p>
+
+          <div class="features">
+            <article class="feature"><span class="ico">📖</span><h3>Teorie pe înțelesul tău</h3><p>Concepte explicate clar, cu exemple din viața reală — fără jargon inutil.</p></article>
+            <article class="feature"><span class="ico">∑</span><h3>Formule organizate</h3><p>Toate formulele importante grupate pe capitole, ușor de revăzut înainte de teste.</p></article>
+            <article class="feature"><span class="ico">⚗</span><h3>Experimente reale</h3><p>Exemple practice care arată cum se aplică fizica în lumea care te înconjoară.</p></article>
+            <article class="feature"><span class="ico">🧠</span><h3>Quiz-uri interactive</h3><p>Verifică-ți cunoștințele cu quiz-uri pure CSS, capitol cu capitol.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CAPITOLE OVERVIEW ================= -->
+      <section id="capitole" class="section">
+        <div class="container">
+          <span class="eyebrow">Capitole</span>
+          <h2 class="section-title">Toate temele de fizică, într-un singur loc</h2>
+          <div class="chapters-grid">
+
+            <a href="#cap-cinetica" class="chap-card">
+              <span class="ico-lg ico-blue">⚛</span>
+              <h3>Teoria cinetico-moleculară</h3>
+              <p>Cum se mișcă moleculele și de ce există presiunea?</p>
+              <span class="more">Deschide lecția</span>
+            </a>
+
+            <a href="#cap-termo" class="chap-card">
+              <span class="ico-lg ico-orange">🔥</span>
+              <h3>Termodinamică</h3>
+              <p>Energie internă, lucru mecanic și principiile termodinamicii.</p>
+              <span class="more">Deschide lecția</span>
+            </a>
+
+            <a href="#cap-stari" class="chap-card">
+              <span class="ico-lg ico-sky">💧</span>
+              <h3>Stări de agregare</h3>
+              <p>Solid, lichid, gaz: tranziții și călduri latente.</p>
+              <span class="more">Deschide lecția</span>
+            </a>
+
+            <a href="#cap-electrostatica" class="chap-card">
+              <span class="ico-lg ico-cyan">⚡</span>
+              <h3>Electrostatică</h3>
+              <p>Sarcini electrice, forțe Coulomb și câmp electric.</p>
+              <span class="more">Deschide lecția</span>
+            </a>
+
+            <a href="#cap-curent" class="chap-card">
+              <span class="ico-lg ico-amber">🔌</span>
+              <h3>Curent electric</h3>
+              <p>Intensitate, tensiune, rezistență și legea lui Ohm.</p>
+              <span class="more">Deschide lecția</span>
+            </a>
+
+            <a href="#how" class="chap-card" style="background:linear-gradient(135deg,#EFF6FF,#ECFEFF);border-color:#A5F3FC;">
+              <span class="ico-lg" style="background:linear-gradient(135deg,#2563EB,#06B6D4);">→</span>
+              <h3>Cum funcționează</h3>
+              <p>Trei pași simpli pentru a învăța eficient cu FiziMate.</p>
+              <span class="more">Vezi pașii</span>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section id="how" class="section section-alt">
+        <div class="container" style="text-align:center;">
+          <span class="eyebrow">Cum înveți cu FiziMate</span>
+          <h2 class="section-title" style="margin-inline:auto;">Trei pași simpli, rezultate vizibile</h2>
+          <div class="steps">
+            <div class="step"><div class="num">01</div><h3>Citește teoria</h3><p>Concepte explicate scurt și clar, cu exemple practice.</p></div>
+            <div class="step"><div class="num">02</div><h3>Învață rapid</h3><p>Folosește „Rezumat rapid" pentru recapitulare în 2 minute.</p></div>
+            <div class="step"><div class="num">03</div><h3>Testează-te</h3><p>Fă quiz-ul, vezi explicațiile și verifică-ți răspunsurile.</p></div>
+          </div>
+          <div style="margin-top:36px;"><a href="#cap-cinetica" class="btn btn-primary">Începe acum ✓</a></div>
+        </div>
+      </section>
+
+<section id="cap-cinetica" class="chapter">
+  <div class="container">
+    <a href="#capitole" style="font-size:13px;color:#64748B;font-weight:600;">← Toate capitolele</a>
+    <div class="chapter-hero" style="margin-top:14px;">
+      <div>
+        <span class="ico-lg ico-blue">⚛</span>
+        <span class="eyebrow" style="display:block;margin-bottom:6px;">Capitol · Clasa XI</span>
+        <h2>Teoria cinetico-moleculară</h2>
+        <p class="lead">Cum se mișcă moleculele și de ce există presiunea?</p>
+        <div class="chapter-actions">
+          <a href="#cap-cinetica-summary" class="btn btn-outline">💡 Învață rapid · Rezumat</a>
+          <a href="#cap-cinetica-quiz" class="btn btn-primary">🧠 Începe quiz-ul</a>
+        </div>
+        <details class="summary" id="cap-cinetica-summary">
+          <summary>Rezumat rapid · esențialul în 60 de secunde</summary>
+          <ol>
+            <li>Toate substanțele sunt formate din particule (atomi, molecule) aflate în mișcare permanentă, dezordonată.</li>
+            <li>Între molecule există forțe de atracție și de respingere.</li>
+            <li>Temperatura este o măsură a energiei cinetice medii a moleculelor.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="chapter-img">
+        <img src="https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/3d58bb8b31213e6758c81d6b83c6dac156df522438781204f440fd295c58aba7.png" alt="Teoria cinetico-moleculară" loading="lazy" />
+      </div>
+    </div>
+    <div class="tabs" id="cap-cinetica-tabs">
+      <input type="radio" name="cap-cinetica-tabs" id="cap-cinetica-theory" checked />
+      <input type="radio" name="cap-cinetica-tabs" id="cap-cinetica-formulas" />
+      <input type="radio" name="cap-cinetica-tabs" id="cap-cinetica-experiments" />
+      <div class="tab-labels">
+        <label for="cap-cinetica-theory">📖 Teorie</label>
+        <label for="cap-cinetica-formulas">∑ Formule</label>
+        <label for="cap-cinetica-experiments">⚗ Experimente</label>
+      </div>
+      <div class="tab-panel" id="panel-theory">
+        <div class="theory-grid">
+          <article class="theory-card">
+            <h4>Postulatele teoriei cinetico-moleculare</h4>
+            <p>1) Substanța este alcătuită din particule (atomi/molecule). 2) Particulele se află într-o mișcare continuă și dezordonată. 3) Între particule există forțe de interacțiune (atracție/respingere). 4) Mișcarea moleculelor este cu atât mai intensă cu cât temperatura este mai mare.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Mărimi caracteristice gazului ideal</h4>
+            <p>Numărul lui Avogadro: NA ≈ 6,022·10²³ mol⁻¹. Constanta universală a gazelor: R = 8,314 J/(mol·K). Constanta lui Boltzmann: k = 1,38·10⁻²³ J/K. Numărul de moli ν = m/μ, unde μ este masa molară.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Ecuația de stare a gazului ideal</h4>
+            <p>Relația Clapeyron-Mendeleev leagă presiunea, volumul, temperatura și cantitatea de substanță: pV = νRT. Pentru o cantitate fixă de gaz, produsul pV/T rămâne constant.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Legi ale gazelor</h4>
+            <p>Boyle-Mariotte (T = const): pV = const. Gay-Lussac (p = const): V/T = const. Charles (V = const): p/T = const. Aceste legi descriu transformările izoterme, izobare și izocore.</p>
+          </article>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formulas">
+        <div class="formulas-grid">
+          <div class="formula">
+            <div class="tex">pV = ν · R · T</div>
+            <div class="note">Ecuația de stare a gazului ideal</div>
+          </div>
+          <div class="formula">
+            <div class="tex">p = n · k · T</div>
+            <div class="note">n = N/V — densitate de particule</div>
+          </div>
+          <div class="formula">
+            <div class="tex">Ē꜀ = (3/2) · k · T</div>
+            <div class="note">Energie cinetică medie a unei molecule</div>
+          </div>
+          <div class="formula">
+            <div class="tex">v = √(3RT/μ)</div>
+            <div class="note">Viteza pătratică medie</div>
+          </div>
+          <div class="formula">
+            <div class="tex">ν = m/μ = N/Nₐ</div>
+            <div class="note">Numărul de moli</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-experiments">
+        <div class="experiments-grid">
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Mișcarea browniană</h4>
+            <p>Particule fine de polen suspendate în apă se mișcă haotic — vizualizare directă a ciocnirilor cu moleculele de apă.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Difuzia parfumului</h4>
+            <p>Mirosul se răspândește în cameră fără ventilator, demonstrând mișcarea termică a moleculelor de aer.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Balonul comprimat</h4>
+            <p>Un balon scufundat în apă caldă se umflă: moleculele se mișcă mai repede, presiunea crește (V/T = const).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="quiz" id="cap-cinetica-quiz">
+      <h3>Quiz: Teoria cinetico-moleculară</h3>
+      <p style="color:#64748B;margin-top:6px;font-size:14px;">Selectează un răspuns la fiecare întrebare. Vei vedea instant dacă e corect și explicația.</p>
+      <form class="quiz-form">
+        <div class="quiz-q">
+          <h4>Ce reprezintă numărul lui Avogadro?</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-cinetica-q0" id="cap-cinetica-q0-o0" class="wrong" />
+            <label for="cap-cinetica-q0-o0"><span class="opt-letter">A</span><span>Masa unui mol de substanță</span></label>
+            <input type="radio" name="cap-cinetica-q0" id="cap-cinetica-q0-o1" class="correct" />
+            <label for="cap-cinetica-q0-o1"><span class="opt-letter">B</span><span>Numărul de particule dintr-un mol</span></label>
+            <input type="radio" name="cap-cinetica-q0" id="cap-cinetica-q0-o2" class="wrong" />
+            <label for="cap-cinetica-q0-o2"><span class="opt-letter">C</span><span>Volumul unui mol la 0 °C</span></label>
+            <input type="radio" name="cap-cinetica-q0" id="cap-cinetica-q0-o3" class="wrong" />
+            <label for="cap-cinetica-q0-o3"><span class="opt-letter">D</span><span>Energia internă a gazului</span></label>
+          </div>
+          <div class="quiz-explain">NA ≈ 6,022·10²³ mol⁻¹ — numărul de particule conținute într-un mol de substanță.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Pentru o cantitate fixă de gaz ideal la T constantă: dacă V se înjumătățește, presiunea...</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-cinetica-q1" id="cap-cinetica-q1-o0" class="wrong" />
+            <label for="cap-cinetica-q1-o0"><span class="opt-letter">A</span><span>se înjumătățește</span></label>
+            <input type="radio" name="cap-cinetica-q1" id="cap-cinetica-q1-o1" class="wrong" />
+            <label for="cap-cinetica-q1-o1"><span class="opt-letter">B</span><span>rămâne aceeași</span></label>
+            <input type="radio" name="cap-cinetica-q1" id="cap-cinetica-q1-o2" class="correct" />
+            <label for="cap-cinetica-q1-o2"><span class="opt-letter">C</span><span>se dublează</span></label>
+            <input type="radio" name="cap-cinetica-q1" id="cap-cinetica-q1-o3" class="wrong" />
+            <label for="cap-cinetica-q1-o3"><span class="opt-letter">D</span><span>scade la zero</span></label>
+          </div>
+          <div class="quiz-explain">Boyle-Mariotte: pV = const, deci p × (V/2) = pV ⇒ presiunea se dublează.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Energia cinetică medie de translație a unei molecule depinde de:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-cinetica-q2" id="cap-cinetica-q2-o0" class="wrong" />
+            <label for="cap-cinetica-q2-o0"><span class="opt-letter">A</span><span>doar de presiune</span></label>
+            <input type="radio" name="cap-cinetica-q2" id="cap-cinetica-q2-o1" class="wrong" />
+            <label for="cap-cinetica-q2-o1"><span class="opt-letter">B</span><span>doar de volum</span></label>
+            <input type="radio" name="cap-cinetica-q2" id="cap-cinetica-q2-o2" class="correct" />
+            <label for="cap-cinetica-q2-o2"><span class="opt-letter">C</span><span>doar de temperatura absolută</span></label>
+            <input type="radio" name="cap-cinetica-q2" id="cap-cinetica-q2-o3" class="wrong" />
+            <label for="cap-cinetica-q2-o3"><span class="opt-letter">D</span><span>doar de masa moleculei</span></label>
+          </div>
+          <div class="quiz-explain">Ē_c = (3/2)kT — depinde doar de temperatura absolută T.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Câți moli sunt în 88 g de CO₂ (μ = 44 g/mol)?</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-cinetica-q3" id="cap-cinetica-q3-o0" class="wrong" />
+            <label for="cap-cinetica-q3-o0"><span class="opt-letter">A</span><span>1 mol</span></label>
+            <input type="radio" name="cap-cinetica-q3" id="cap-cinetica-q3-o1" class="correct" />
+            <label for="cap-cinetica-q3-o1"><span class="opt-letter">B</span><span>2 moli</span></label>
+            <input type="radio" name="cap-cinetica-q3" id="cap-cinetica-q3-o2" class="wrong" />
+            <label for="cap-cinetica-q3-o2"><span class="opt-letter">C</span><span>3 moli</span></label>
+            <input type="radio" name="cap-cinetica-q3" id="cap-cinetica-q3-o3" class="wrong" />
+            <label for="cap-cinetica-q3-o3"><span class="opt-letter">D</span><span>4 moli</span></label>
+          </div>
+          <div class="quiz-explain">ν = m/μ = 88/44 = 2 moli.</div>
+        </div>
+      </form>
+      <a href="#cap-cinetica" class="quiz-reset">↻ Reia quiz-ul</a>
+    </div>
+  </div>
+</section>
+<section id="cap-termo" class="chapter">
+  <div class="container">
+    <a href="#capitole" style="font-size:13px;color:#64748B;font-weight:600;">← Toate capitolele</a>
+    <div class="chapter-hero" style="margin-top:14px;">
+      <div>
+        <span class="ico-lg ico-orange">🔥</span>
+        <span class="eyebrow" style="display:block;margin-bottom:6px;">Capitol · Clasa XI</span>
+        <h2>Termodinamică</h2>
+        <p class="lead">Energie internă, lucru mecanic și principiile termodinamicii.</p>
+        <div class="chapter-actions">
+          <a href="#cap-termo-summary" class="btn btn-outline">💡 Învață rapid · Rezumat</a>
+          <a href="#cap-termo-quiz" class="btn btn-primary">🧠 Începe quiz-ul</a>
+        </div>
+        <details class="summary" id="cap-termo-summary">
+          <summary>Rezumat rapid · esențialul în 60 de secunde</summary>
+          <ol>
+            <li>Energia internă U este suma energiilor cinetice și potențiale ale moleculelor.</li>
+            <li>Principiul I: ΔU = Q − L (energia se conservă).</li>
+            <li>Randamentul motorului termic: η = L/Q₁ &lt; 1 (Principiul II).</li>
+          </ol>
+        </details>
+      </div>
+      <div class="chapter-img">
+        <img src="https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/ffc375a4024d2cfb47ab8fdb13f7e7c3eb2ee91e935b37099c8b7b82d4614472.png" alt="Termodinamică" loading="lazy" />
+      </div>
+    </div>
+    <div class="tabs" id="cap-termo-tabs">
+      <input type="radio" name="cap-termo-tabs" id="cap-termo-theory" checked />
+      <input type="radio" name="cap-termo-tabs" id="cap-termo-formulas" />
+      <input type="radio" name="cap-termo-tabs" id="cap-termo-experiments" />
+      <div class="tab-labels">
+        <label for="cap-termo-theory">📖 Teorie</label>
+        <label for="cap-termo-formulas">∑ Formule</label>
+        <label for="cap-termo-experiments">⚗ Experimente</label>
+      </div>
+      <div class="tab-panel" id="panel-theory">
+        <div class="theory-grid">
+          <article class="theory-card">
+            <h4>Energia internă a gazului ideal</h4>
+            <p>Pentru un gaz ideal monoatomic: U = (3/2)νRT. Pentru gazul biatomic: U = (5/2)νRT. Energia internă depinde doar de temperatură.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Lucrul mecanic și căldura</h4>
+            <p>Lucrul efectuat de gaz în transformarea izobară: L = pΔV. Căldura schimbată: Q = mcΔT (substanță) sau Q = νC ΔT (gaz). În transformarea izotermă: L = νRT·ln(V₂/V₁).</p>
+          </article>
+          <article class="theory-card">
+            <h4>Principiul I al termodinamicii</h4>
+            <p>Variația energiei interne este egală cu căldura primită minus lucrul efectuat de sistem: ΔU = Q − L. Este principiul conservării energiei aplicat sistemelor termodinamice.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Principiul II și randamentul</h4>
+            <p>Nu se poate transforma integral căldura în lucru mecanic. Randamentul: η = 1 − Q₂/Q₁; pentru motorul Carnot: η = 1 − T₂/T₁.</p>
+          </article>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formulas">
+        <div class="formulas-grid">
+          <div class="formula">
+            <div class="tex">ΔU = Q − L</div>
+            <div class="note">Principiul I</div>
+          </div>
+          <div class="formula">
+            <div class="tex">U = (i/2) · ν · R · T</div>
+            <div class="note">i — grade de libertate</div>
+          </div>
+          <div class="formula">
+            <div class="tex">L_izobar = p · ΔV</div>
+            <div class="note">Transformare izobară</div>
+          </div>
+          <div class="formula">
+            <div class="tex">L_izoterm = νRT · ln(V₂/V₁)</div>
+            <div class="note">Transformare izotermă</div>
+          </div>
+          <div class="formula">
+            <div class="tex">η = 1 − Q₂/Q₁</div>
+            <div class="note">Randament motor termic</div>
+          </div>
+          <div class="formula">
+            <div class="tex">η_Carnot = 1 − T₂/T₁</div>
+            <div class="note">Randament maxim ideal</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-experiments">
+        <div class="experiments-grid">
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Pompa de bicicletă încălzită</h4>
+            <p>La pomparea aerului, pompa se încălzește — lucru mecanic transformat în creștere de energie internă (ΔU = −L, când Q ≈ 0).</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Motorul termic al automobilului</h4>
+            <p>Arderea combustibilului eliberează Q₁; o parte devine lucru mecanic util L, restul Q₂ se pierde la mediu. Randament tipic 25–35%.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Frigiderul</h4>
+            <p>Inversa motorului termic: consumă L pentru a transfera căldură de la T₂ (interior rece) la T₁ (exterior cald).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="quiz" id="cap-termo-quiz">
+      <h3>Quiz: Termodinamică</h3>
+      <p style="color:#64748B;margin-top:6px;font-size:14px;">Selectează un răspuns la fiecare întrebare. Vei vedea instant dacă e corect și explicația.</p>
+      <form class="quiz-form">
+        <div class="quiz-q">
+          <h4>Conform principiului I al termodinamicii, ΔU = ?</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-termo-q0" id="cap-termo-q0-o0" class="wrong" />
+            <label for="cap-termo-q0-o0"><span class="opt-letter">A</span><span>Q + L</span></label>
+            <input type="radio" name="cap-termo-q0" id="cap-termo-q0-o1" class="correct" />
+            <label for="cap-termo-q0-o1"><span class="opt-letter">B</span><span>Q − L</span></label>
+            <input type="radio" name="cap-termo-q0" id="cap-termo-q0-o2" class="wrong" />
+            <label for="cap-termo-q0-o2"><span class="opt-letter">C</span><span>L − Q</span></label>
+            <input type="radio" name="cap-termo-q0" id="cap-termo-q0-o3" class="wrong" />
+            <label for="cap-termo-q0-o3"><span class="opt-letter">D</span><span>Q × L</span></label>
+          </div>
+          <div class="quiz-explain">ΔU = Q − L (Q primit, L efectuat de sistem).</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Într-o transformare izotermă a gazului ideal, ΔU este:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-termo-q1" id="cap-termo-q1-o0" class="wrong" />
+            <label for="cap-termo-q1-o0"><span class="opt-letter">A</span><span>pozitiv</span></label>
+            <input type="radio" name="cap-termo-q1" id="cap-termo-q1-o1" class="wrong" />
+            <label for="cap-termo-q1-o1"><span class="opt-letter">B</span><span>negativ</span></label>
+            <input type="radio" name="cap-termo-q1" id="cap-termo-q1-o2" class="correct" />
+            <label for="cap-termo-q1-o2"><span class="opt-letter">C</span><span>zero</span></label>
+            <input type="radio" name="cap-termo-q1" id="cap-termo-q1-o3" class="wrong" />
+            <label for="cap-termo-q1-o3"><span class="opt-letter">D</span><span>egal cu Q</span></label>
+          </div>
+          <div class="quiz-explain">U depinde doar de T; dacă T = const, ΔU = 0 ⇒ Q = L.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Un motor primește 1000 J și efectuează 300 J. Randamentul este:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-termo-q2" id="cap-termo-q2-o0" class="wrong" />
+            <label for="cap-termo-q2-o0"><span class="opt-letter">A</span><span>10%</span></label>
+            <input type="radio" name="cap-termo-q2" id="cap-termo-q2-o1" class="correct" />
+            <label for="cap-termo-q2-o1"><span class="opt-letter">B</span><span>30%</span></label>
+            <input type="radio" name="cap-termo-q2" id="cap-termo-q2-o2" class="wrong" />
+            <label for="cap-termo-q2-o2"><span class="opt-letter">C</span><span>70%</span></label>
+            <input type="radio" name="cap-termo-q2" id="cap-termo-q2-o3" class="wrong" />
+            <label for="cap-termo-q2-o3"><span class="opt-letter">D</span><span>300%</span></label>
+          </div>
+          <div class="quiz-explain">η = L/Q₁ = 300/1000 = 0,30 = 30%.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Randamentul Carnot între T₁ = 600 K și T₂ = 300 K este:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-termo-q3" id="cap-termo-q3-o0" class="wrong" />
+            <label for="cap-termo-q3-o0"><span class="opt-letter">A</span><span>25%</span></label>
+            <input type="radio" name="cap-termo-q3" id="cap-termo-q3-o1" class="correct" />
+            <label for="cap-termo-q3-o1"><span class="opt-letter">B</span><span>50%</span></label>
+            <input type="radio" name="cap-termo-q3" id="cap-termo-q3-o2" class="wrong" />
+            <label for="cap-termo-q3-o2"><span class="opt-letter">C</span><span>75%</span></label>
+            <input type="radio" name="cap-termo-q3" id="cap-termo-q3-o3" class="wrong" />
+            <label for="cap-termo-q3-o3"><span class="opt-letter">D</span><span>100%</span></label>
+          </div>
+          <div class="quiz-explain">η = 1 − T₂/T₁ = 1 − 300/600 = 0,5 = 50%.</div>
+        </div>
+      </form>
+      <a href="#cap-termo" class="quiz-reset">↻ Reia quiz-ul</a>
+    </div>
+  </div>
+</section>
+<section id="cap-stari" class="chapter">
+  <div class="container">
+    <a href="#capitole" style="font-size:13px;color:#64748B;font-weight:600;">← Toate capitolele</a>
+    <div class="chapter-hero" style="margin-top:14px;">
+      <div>
+        <span class="ico-lg ico-sky">💧</span>
+        <span class="eyebrow" style="display:block;margin-bottom:6px;">Capitol · Clasa XI</span>
+        <h2>Stări de agregare</h2>
+        <p class="lead">Solid, lichid, gaz: tranziții și călduri latente.</p>
+        <div class="chapter-actions">
+          <a href="#cap-stari-summary" class="btn btn-outline">💡 Învață rapid · Rezumat</a>
+          <a href="#cap-stari-quiz" class="btn btn-primary">🧠 Începe quiz-ul</a>
+        </div>
+        <details class="summary" id="cap-stari-summary">
+          <summary>Rezumat rapid · esențialul în 60 de secunde</summary>
+          <ol>
+            <li>Materia există în trei stări principale: solidă, lichidă, gazoasă (plus plasma).</li>
+            <li>Trecerile între stări (topire, vaporizare, sublimare) absorb sau eliberează căldură latentă.</li>
+            <li>Temperatura rămâne constantă în timpul tranzițiilor de fază.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="chapter-img">
+        <img src="https://images.pexels.com/photos/9158999/pexels-photo-9158999.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Stări de agregare" loading="lazy" />
+      </div>
+    </div>
+    <div class="tabs" id="cap-stari-tabs">
+      <input type="radio" name="cap-stari-tabs" id="cap-stari-theory" checked />
+      <input type="radio" name="cap-stari-tabs" id="cap-stari-formulas" />
+      <input type="radio" name="cap-stari-tabs" id="cap-stari-experiments" />
+      <div class="tab-labels">
+        <label for="cap-stari-theory">📖 Teorie</label>
+        <label for="cap-stari-formulas">∑ Formule</label>
+        <label for="cap-stari-experiments">⚗ Experimente</label>
+      </div>
+      <div class="tab-panel" id="panel-theory">
+        <div class="theory-grid">
+          <article class="theory-card">
+            <h4>Caracteristici generale</h4>
+            <p>Solid: formă și volum proprii, molecule strâns legate. Lichid: volum propriu, formă variabilă. Gaz: ocupă tot volumul disponibil, molecule libere și rapide.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Tranziții de fază</h4>
+            <p>Topire (solid → lichid). Vaporizare (lichid → gaz) prin evaporare sau fierbere. Sublimare (solid → gaz, ex. CO₂ solid). Procesele inverse: solidificare, condensare, desublimare.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Căldura latentă</h4>
+            <p>Energia necesară pentru a transforma 1 kg de substanță dintr-o stare în alta, fără modificarea temperaturii. Q = mλ (topire) sau Q = mℓ (vaporizare). Apa: λ ≈ 334 kJ/kg, ℓ ≈ 2260 kJ/kg.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Calorimetrie</h4>
+            <p>Bilanțul caloric: Q_cedat = Q_primit (sistem izolat). Pentru încălzire: Q = mcΔT, c — căldură specifică (apa: 4180 J/(kg·K)).</p>
+          </article>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formulas">
+        <div class="formulas-grid">
+          <div class="formula">
+            <div class="tex">Q = m · c · ΔT</div>
+            <div class="note">Încălzire/răcire fără tranziție</div>
+          </div>
+          <div class="formula">
+            <div class="tex">Q_topire = m · λ</div>
+            <div class="note">Căldură latentă de topire</div>
+          </div>
+          <div class="formula">
+            <div class="tex">Q_vap = m · ℓ</div>
+            <div class="note">Căldură latentă de vaporizare</div>
+          </div>
+          <div class="formula">
+            <div class="tex">Q_cedat = Q_primit</div>
+            <div class="note">Bilanț caloric</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-experiments">
+        <div class="experiments-grid">
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Topirea gheții</h4>
+            <p>Adaugă gheață în apă caldă; temperatura amestecului scade până când toată gheața s-a topit. Energia este consumată pentru tranziția de fază.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Apa la fierbere</h4>
+            <p>Termometrul rămâne la 100 °C cât timp apa fierbe la presiune normală — dovada că Q se duce în transformarea de fază.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Gheață carbonică</h4>
+            <p>CO₂ solid (gheață uscată) sublimează direct în gaz, fără a trece prin stare lichidă.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="quiz" id="cap-stari-quiz">
+      <h3>Quiz: Stări de agregare</h3>
+      <p style="color:#64748B;margin-top:6px;font-size:14px;">Selectează un răspuns la fiecare întrebare. Vei vedea instant dacă e corect și explicația.</p>
+      <form class="quiz-form">
+        <div class="quiz-q">
+          <h4>În timpul topirii unei substanțe pure, temperatura:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-stari-q0" id="cap-stari-q0-o0" class="wrong" />
+            <label for="cap-stari-q0-o0"><span class="opt-letter">A</span><span>crește</span></label>
+            <input type="radio" name="cap-stari-q0" id="cap-stari-q0-o1" class="wrong" />
+            <label for="cap-stari-q0-o1"><span class="opt-letter">B</span><span>scade</span></label>
+            <input type="radio" name="cap-stari-q0" id="cap-stari-q0-o2" class="correct" />
+            <label for="cap-stari-q0-o2"><span class="opt-letter">C</span><span>rămâne constantă</span></label>
+            <input type="radio" name="cap-stari-q0" id="cap-stari-q0-o3" class="wrong" />
+            <label for="cap-stari-q0-o3"><span class="opt-letter">D</span><span>oscilează</span></label>
+          </div>
+          <div class="quiz-explain">Energia primită este folosită pentru tranziția de fază, nu pentru încălzire.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Câtă căldură este necesară pentru topirea a 0,5 kg de gheață la 0 °C? (λ = 334 kJ/kg)</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-stari-q1" id="cap-stari-q1-o0" class="correct" />
+            <label for="cap-stari-q1-o0"><span class="opt-letter">A</span><span>167 kJ</span></label>
+            <input type="radio" name="cap-stari-q1" id="cap-stari-q1-o1" class="wrong" />
+            <label for="cap-stari-q1-o1"><span class="opt-letter">B</span><span>334 kJ</span></label>
+            <input type="radio" name="cap-stari-q1" id="cap-stari-q1-o2" class="wrong" />
+            <label for="cap-stari-q1-o2"><span class="opt-letter">C</span><span>668 kJ</span></label>
+            <input type="radio" name="cap-stari-q1" id="cap-stari-q1-o3" class="wrong" />
+            <label for="cap-stari-q1-o3"><span class="opt-letter">D</span><span>84 kJ</span></label>
+          </div>
+          <div class="quiz-explain">Q = mλ = 0,5 · 334 = 167 kJ.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Sublimarea reprezintă trecerea:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-stari-q2" id="cap-stari-q2-o0" class="wrong" />
+            <label for="cap-stari-q2-o0"><span class="opt-letter">A</span><span>lichid → solid</span></label>
+            <input type="radio" name="cap-stari-q2" id="cap-stari-q2-o1" class="correct" />
+            <label for="cap-stari-q2-o1"><span class="opt-letter">B</span><span>solid → gaz</span></label>
+            <input type="radio" name="cap-stari-q2" id="cap-stari-q2-o2" class="wrong" />
+            <label for="cap-stari-q2-o2"><span class="opt-letter">C</span><span>gaz → lichid</span></label>
+            <input type="radio" name="cap-stari-q2" id="cap-stari-q2-o3" class="wrong" />
+            <label for="cap-stari-q2-o3"><span class="opt-letter">D</span><span>lichid → gaz</span></label>
+          </div>
+          <div class="quiz-explain">Sublimarea este trecerea directă din stare solidă în stare gazoasă.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Pentru apă, c = 4180 J/(kg·K). Câtă energie încălzește 1 kg de apă cu 10 °C?</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-stari-q3" id="cap-stari-q3-o0" class="wrong" />
+            <label for="cap-stari-q3-o0"><span class="opt-letter">A</span><span>418 J</span></label>
+            <input type="radio" name="cap-stari-q3" id="cap-stari-q3-o1" class="wrong" />
+            <label for="cap-stari-q3-o1"><span class="opt-letter">B</span><span>4180 J</span></label>
+            <input type="radio" name="cap-stari-q3" id="cap-stari-q3-o2" class="correct" />
+            <label for="cap-stari-q3-o2"><span class="opt-letter">C</span><span>41800 J</span></label>
+            <input type="radio" name="cap-stari-q3" id="cap-stari-q3-o3" class="wrong" />
+            <label for="cap-stari-q3-o3"><span class="opt-letter">D</span><span>418000 J</span></label>
+          </div>
+          <div class="quiz-explain">Q = mcΔT = 1·4180·10 = 41 800 J.</div>
+        </div>
+      </form>
+      <a href="#cap-stari" class="quiz-reset">↻ Reia quiz-ul</a>
+    </div>
+  </div>
+</section>
+<section id="cap-electrostatica" class="chapter">
+  <div class="container">
+    <a href="#capitole" style="font-size:13px;color:#64748B;font-weight:600;">← Toate capitolele</a>
+    <div class="chapter-hero" style="margin-top:14px;">
+      <div>
+        <span class="ico-lg ico-cyan">⚡</span>
+        <span class="eyebrow" style="display:block;margin-bottom:6px;">Capitol · Clasa XI</span>
+        <h2>Electrostatică</h2>
+        <p class="lead">Sarcini electrice, forțe Coulomb și câmp electric.</p>
+        <div class="chapter-actions">
+          <a href="#cap-electrostatica-summary" class="btn btn-outline">💡 Învață rapid · Rezumat</a>
+          <a href="#cap-electrostatica-quiz" class="btn btn-primary">🧠 Începe quiz-ul</a>
+        </div>
+        <details class="summary" id="cap-electrostatica-summary">
+          <summary>Rezumat rapid · esențialul în 60 de secunde</summary>
+          <ol>
+            <li>Există două tipuri de sarcini: pozitive și negative; ele se conservă.</li>
+            <li>Forța Coulomb dintre două sarcini: F = k·q₁q₂/r².</li>
+            <li>Câmpul electric E = F/q descrie influența unei sarcini asupra spațiului.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="chapter-img">
+        <img src="https://images.pexels.com/photos/33574489/pexels-photo-33574489.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Electrostatică" loading="lazy" />
+      </div>
+    </div>
+    <div class="tabs" id="cap-electrostatica-tabs">
+      <input type="radio" name="cap-electrostatica-tabs" id="cap-electrostatica-theory" checked />
+      <input type="radio" name="cap-electrostatica-tabs" id="cap-electrostatica-formulas" />
+      <input type="radio" name="cap-electrostatica-tabs" id="cap-electrostatica-experiments" />
+      <div class="tab-labels">
+        <label for="cap-electrostatica-theory">📖 Teorie</label>
+        <label for="cap-electrostatica-formulas">∑ Formule</label>
+        <label for="cap-electrostatica-experiments">⚗ Experimente</label>
+      </div>
+      <div class="tab-panel" id="panel-theory">
+        <div class="theory-grid">
+          <article class="theory-card">
+            <h4>Sarcina electrică</h4>
+            <p>Sarcina elementară: e = 1,6·10⁻¹⁹ C. Orice sarcină este multiplu întreg al lui e: q = ±n·e. Sarcina totală a unui sistem izolat se conservă.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Legea lui Coulomb</h4>
+            <p>Forța dintre două sarcini punctiforme în vid: F = k·|q₁q₂|/r², unde k = 1/(4πε₀) ≈ 9·10⁹ N·m²/C². Atrăcție pentru semne opuse, respingere pentru același semn.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Câmpul electric</h4>
+            <p>Intensitatea câmpului electric: E = F/q. Câmpul produs de o sarcină punctiformă: E = k·|Q|/r². Liniile de câmp pornesc de la pozitive și se termină la negative.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Potențialul și tensiunea electrică</h4>
+            <p>Potențialul electric V = E_p/q = k·Q/r. Tensiunea (diferența de potențial): U = V_A − V_B = L/q. În câmp uniform: U = E·d.</p>
+          </article>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formulas">
+        <div class="formulas-grid">
+          <div class="formula">
+            <div class="tex">F = k · |q₁ · q₂| / r²</div>
+            <div class="note">Legea lui Coulomb</div>
+          </div>
+          <div class="formula">
+            <div class="tex">E = F/q = k · |Q|/r²</div>
+            <div class="note">Intensitatea câmpului</div>
+          </div>
+          <div class="formula">
+            <div class="tex">V = k · Q/r</div>
+            <div class="note">Potențial electric</div>
+          </div>
+          <div class="formula">
+            <div class="tex">U = E · d</div>
+            <div class="note">Câmp uniform</div>
+          </div>
+          <div class="formula">
+            <div class="tex">L = q · U</div>
+            <div class="note">Lucrul forței electrice</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-experiments">
+        <div class="experiments-grid">
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Bagheta electrizată</h4>
+            <p>O baghetă de plastic frecată cu lână atrage bucățele mici de hârtie — efect al sarcinii statice acumulate.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Generatorul Van de Graaff</h4>
+            <p>Acumulează sarcină pe o sferă metalică; părul se ridică datorită respingerii dintre fire încărcate cu același semn.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Fulgerul</h4>
+            <p>Norii se încarcă diferit; când diferența de potențial e suficientă, aerul devine conductor și apare descărcarea.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="quiz" id="cap-electrostatica-quiz">
+      <h3>Quiz: Electrostatică</h3>
+      <p style="color:#64748B;margin-top:6px;font-size:14px;">Selectează un răspuns la fiecare întrebare. Vei vedea instant dacă e corect și explicația.</p>
+      <form class="quiz-form">
+        <div class="quiz-q">
+          <h4>Forța Coulomb este invers proporțională cu:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-electrostatica-q0" id="cap-electrostatica-q0-o0" class="wrong" />
+            <label for="cap-electrostatica-q0-o0"><span class="opt-letter">A</span><span>distanța r</span></label>
+            <input type="radio" name="cap-electrostatica-q0" id="cap-electrostatica-q0-o1" class="correct" />
+            <label for="cap-electrostatica-q0-o1"><span class="opt-letter">B</span><span>r²</span></label>
+            <input type="radio" name="cap-electrostatica-q0" id="cap-electrostatica-q0-o2" class="wrong" />
+            <label for="cap-electrostatica-q0-o2"><span class="opt-letter">C</span><span>r³</span></label>
+            <input type="radio" name="cap-electrostatica-q0" id="cap-electrostatica-q0-o3" class="wrong" />
+            <label for="cap-electrostatica-q0-o3"><span class="opt-letter">D</span><span>produsul sarcinilor</span></label>
+          </div>
+          <div class="quiz-explain">F ∝ 1/r².</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Două sarcini de +2 μC și −2 μC, aflate la 1 m, se:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-electrostatica-q1" id="cap-electrostatica-q1-o0" class="wrong" />
+            <label for="cap-electrostatica-q1-o0"><span class="opt-letter">A</span><span>resping</span></label>
+            <input type="radio" name="cap-electrostatica-q1" id="cap-electrostatica-q1-o1" class="correct" />
+            <label for="cap-electrostatica-q1-o1"><span class="opt-letter">B</span><span>atrag</span></label>
+            <input type="radio" name="cap-electrostatica-q1" id="cap-electrostatica-q1-o2" class="wrong" />
+            <label for="cap-electrostatica-q1-o2"><span class="opt-letter">C</span><span>nu interacționează</span></label>
+            <input type="radio" name="cap-electrostatica-q1" id="cap-electrostatica-q1-o3" class="wrong" />
+            <label for="cap-electrostatica-q1-o3"><span class="opt-letter">D</span><span>anulează</span></label>
+          </div>
+          <div class="quiz-explain">Sarcini de semn opus se atrag.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Intensitatea câmpului electric într-un punct e definită ca:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-electrostatica-q2" id="cap-electrostatica-q2-o0" class="wrong" />
+            <label for="cap-electrostatica-q2-o0"><span class="opt-letter">A</span><span>E = q·F</span></label>
+            <input type="radio" name="cap-electrostatica-q2" id="cap-electrostatica-q2-o1" class="correct" />
+            <label for="cap-electrostatica-q2-o1"><span class="opt-letter">B</span><span>E = F/q</span></label>
+            <input type="radio" name="cap-electrostatica-q2" id="cap-electrostatica-q2-o2" class="wrong" />
+            <label for="cap-electrostatica-q2-o2"><span class="opt-letter">C</span><span>E = q/F</span></label>
+            <input type="radio" name="cap-electrostatica-q2" id="cap-electrostatica-q2-o3" class="wrong" />
+            <label for="cap-electrostatica-q2-o3"><span class="opt-letter">D</span><span>E = qF²</span></label>
+          </div>
+          <div class="quiz-explain">E = F/q (raportul forței asupra unei sarcini de probă).</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Într-un câmp uniform de E = 100 V/m, tensiunea pe o distanță de 0,5 m este:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-electrostatica-q3" id="cap-electrostatica-q3-o0" class="wrong" />
+            <label for="cap-electrostatica-q3-o0"><span class="opt-letter">A</span><span>20 V</span></label>
+            <input type="radio" name="cap-electrostatica-q3" id="cap-electrostatica-q3-o1" class="correct" />
+            <label for="cap-electrostatica-q3-o1"><span class="opt-letter">B</span><span>50 V</span></label>
+            <input type="radio" name="cap-electrostatica-q3" id="cap-electrostatica-q3-o2" class="wrong" />
+            <label for="cap-electrostatica-q3-o2"><span class="opt-letter">C</span><span>100 V</span></label>
+            <input type="radio" name="cap-electrostatica-q3" id="cap-electrostatica-q3-o3" class="wrong" />
+            <label for="cap-electrostatica-q3-o3"><span class="opt-letter">D</span><span>200 V</span></label>
+          </div>
+          <div class="quiz-explain">U = E·d = 100·0,5 = 50 V.</div>
+        </div>
+      </form>
+      <a href="#cap-electrostatica" class="quiz-reset">↻ Reia quiz-ul</a>
+    </div>
+  </div>
+</section>
+<section id="cap-curent" class="chapter">
+  <div class="container">
+    <a href="#capitole" style="font-size:13px;color:#64748B;font-weight:600;">← Toate capitolele</a>
+    <div class="chapter-hero" style="margin-top:14px;">
+      <div>
+        <span class="ico-lg ico-amber">🔌</span>
+        <span class="eyebrow" style="display:block;margin-bottom:6px;">Capitol · Clasa XI</span>
+        <h2>Curent electric</h2>
+        <p class="lead">Intensitate, tensiune, rezistență și legea lui Ohm.</p>
+        <div class="chapter-actions">
+          <a href="#cap-curent-summary" class="btn btn-outline">💡 Învață rapid · Rezumat</a>
+          <a href="#cap-curent-quiz" class="btn btn-primary">🧠 Începe quiz-ul</a>
+        </div>
+        <details class="summary" id="cap-curent-summary">
+          <summary>Rezumat rapid · esențialul în 60 de secunde</summary>
+          <ol>
+            <li>Curentul electric este mișcarea ordonată a purtătorilor de sarcină.</li>
+            <li>Legea lui Ohm: U = I·R; pentru un circuit complet: I = E/(R + r).</li>
+            <li>Puterea disipată: P = U·I = I²R = U²/R.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="chapter-img">
+        <img src="https://static.prod-images.emergentagent.com/jobs/01d97d56-f43d-4cf9-be92-f049b951c79c/images/b65c8db0d7ff5f3975ab0ec78b4a0c02ac1d976aa63a61489de97853476ffd37.png" alt="Curent electric" loading="lazy" />
+      </div>
+    </div>
+    <div class="tabs" id="cap-curent-tabs">
+      <input type="radio" name="cap-curent-tabs" id="cap-curent-theory" checked />
+      <input type="radio" name="cap-curent-tabs" id="cap-curent-formulas" />
+      <input type="radio" name="cap-curent-tabs" id="cap-curent-experiments" />
+      <div class="tab-labels">
+        <label for="cap-curent-theory">📖 Teorie</label>
+        <label for="cap-curent-formulas">∑ Formule</label>
+        <label for="cap-curent-experiments">⚗ Experimente</label>
+      </div>
+      <div class="tab-panel" id="panel-theory">
+        <div class="theory-grid">
+          <article class="theory-card">
+            <h4>Intensitatea curentului</h4>
+            <p>I = ΔQ/Δt — sarcina care trece printr-o secțiune transversală în unitatea de timp. Unitate: 1 A = 1 C/s.</p>
+          </article>
+          <article class="theory-card">
+            <h4>Legea lui Ohm</h4>
+            <p>Pentru o porțiune de circuit: U = I·R, unde R = ρ·ℓ/S. Pentru circuit complet cu sursă (E, r): I = E/(R+r).</p>
+          </article>
+          <article class="theory-card">
+            <h4>Gruparea rezistorilor</h4>
+            <p>În serie: R_eq = R₁ + R₂ + … (același I). În paralel: 1/R_eq = 1/R₁ + 1/R₂ + … (aceeași U).</p>
+          </article>
+          <article class="theory-card">
+            <h4>Lucrul și puterea curentului</h4>
+            <p>Lucrul: L = U·I·t. Puterea: P = U·I = I²R = U²/R. Energia electrică: W = P·t. Efectul Joule-Lenz: Q = I²Rt.</p>
+          </article>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formulas">
+        <div class="formulas-grid">
+          <div class="formula">
+            <div class="tex">I = ΔQ / Δt</div>
+            <div class="note">Intensitatea curentului</div>
+          </div>
+          <div class="formula">
+            <div class="tex">U = I · R</div>
+            <div class="note">Legea lui Ohm (porțiune)</div>
+          </div>
+          <div class="formula">
+            <div class="tex">I = E / (R + r)</div>
+            <div class="note">Circuit complet</div>
+          </div>
+          <div class="formula">
+            <div class="tex">R = ρ · ℓ / S</div>
+            <div class="note">Rezistența conductorului</div>
+          </div>
+          <div class="formula">
+            <div class="tex">P = U · I = I²R = U²/R</div>
+            <div class="note">Puterea electrică</div>
+          </div>
+          <div class="formula">
+            <div class="tex">Q = I² · R · t</div>
+            <div class="note">Efectul Joule-Lenz</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-experiments">
+        <div class="experiments-grid">
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Bec + baterie</h4>
+            <p>Schimbând tensiunea bateriei observi că intensitatea curentului prin bec crește proporțional (legea lui Ohm).</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Rezistori în serie/paralel</h4>
+            <p>Două becuri identice în serie luminează mai slab decât în paralel — în paralel U pe fiecare e mai mare, deci P mai mare.</p>
+          </article>
+          <article class="exp">
+            <span class="lab">⚗</span>
+            <h4>Siguranța fuzibilă</h4>
+            <p>La curenți mari (I²Rt mare) firul se topește — protejează circuitul de incendiu (efect Joule-Lenz).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="quiz" id="cap-curent-quiz">
+      <h3>Quiz: Curent electric</h3>
+      <p style="color:#64748B;margin-top:6px;font-size:14px;">Selectează un răspuns la fiecare întrebare. Vei vedea instant dacă e corect și explicația.</p>
+      <form class="quiz-form">
+        <div class="quiz-q">
+          <h4>Un rezistor de 10 Ω alimentat la 20 V conduce un curent de:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-curent-q0" id="cap-curent-q0-o0" class="wrong" />
+            <label for="cap-curent-q0-o0"><span class="opt-letter">A</span><span>0,5 A</span></label>
+            <input type="radio" name="cap-curent-q0" id="cap-curent-q0-o1" class="correct" />
+            <label for="cap-curent-q0-o1"><span class="opt-letter">B</span><span>2 A</span></label>
+            <input type="radio" name="cap-curent-q0" id="cap-curent-q0-o2" class="wrong" />
+            <label for="cap-curent-q0-o2"><span class="opt-letter">C</span><span>10 A</span></label>
+            <input type="radio" name="cap-curent-q0" id="cap-curent-q0-o3" class="wrong" />
+            <label for="cap-curent-q0-o3"><span class="opt-letter">D</span><span>200 A</span></label>
+          </div>
+          <div class="quiz-explain">I = U/R = 20/10 = 2 A.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Două rezistoare de 6 Ω legate în paralel au rezistența echivalentă:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-curent-q1" id="cap-curent-q1-o0" class="wrong" />
+            <label for="cap-curent-q1-o0"><span class="opt-letter">A</span><span>12 Ω</span></label>
+            <input type="radio" name="cap-curent-q1" id="cap-curent-q1-o1" class="wrong" />
+            <label for="cap-curent-q1-o1"><span class="opt-letter">B</span><span>6 Ω</span></label>
+            <input type="radio" name="cap-curent-q1" id="cap-curent-q1-o2" class="correct" />
+            <label for="cap-curent-q1-o2"><span class="opt-letter">C</span><span>3 Ω</span></label>
+            <input type="radio" name="cap-curent-q1" id="cap-curent-q1-o3" class="wrong" />
+            <label for="cap-curent-q1-o3"><span class="opt-letter">D</span><span>0,5 Ω</span></label>
+          </div>
+          <div class="quiz-explain">1/R = 1/6 + 1/6 = 2/6 ⇒ R = 3 Ω.</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Puterea consumată de un bec de 220 V și 100 W reprezintă:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-curent-q2" id="cap-curent-q2-o0" class="correct" />
+            <label for="cap-curent-q2-o0"><span class="opt-letter">A</span><span>energie pe secundă</span></label>
+            <input type="radio" name="cap-curent-q2" id="cap-curent-q2-o1" class="wrong" />
+            <label for="cap-curent-q2-o1"><span class="opt-letter">B</span><span>tensiunea totală</span></label>
+            <input type="radio" name="cap-curent-q2" id="cap-curent-q2-o2" class="wrong" />
+            <label for="cap-curent-q2-o2"><span class="opt-letter">C</span><span>rezistența firelor</span></label>
+            <input type="radio" name="cap-curent-q2" id="cap-curent-q2-o3" class="wrong" />
+            <label for="cap-curent-q2-o3"><span class="opt-letter">D</span><span>intensitatea de scurtcircuit</span></label>
+          </div>
+          <div class="quiz-explain">Puterea = energia consumată în unitatea de timp (1 W = 1 J/s).</div>
+        </div>
+        <div class="quiz-q">
+          <h4>Sursa cu E = 12 V, r = 1 Ω, conectată la R = 5 Ω generează un curent de:</h4>
+          <div class="quiz-options">
+            <input type="radio" name="cap-curent-q3" id="cap-curent-q3-o0" class="wrong" />
+            <label for="cap-curent-q3-o0"><span class="opt-letter">A</span><span>1 A</span></label>
+            <input type="radio" name="cap-curent-q3" id="cap-curent-q3-o1" class="correct" />
+            <label for="cap-curent-q3-o1"><span class="opt-letter">B</span><span>2 A</span></label>
+            <input type="radio" name="cap-curent-q3" id="cap-curent-q3-o2" class="wrong" />
+            <label for="cap-curent-q3-o2"><span class="opt-letter">C</span><span>2,4 A</span></label>
+            <input type="radio" name="cap-curent-q3" id="cap-curent-q3-o3" class="wrong" />
+            <label for="cap-curent-q3-o3"><span class="opt-letter">D</span><span>12 A</span></label>
+          </div>
+          <div class="quiz-explain">I = E/(R+r) = 12/(5+1) = 2 A.</div>
+        </div>
+      </form>
+      <a href="#cap-curent" class="quiz-reset">↻ Reia quiz-ul</a>
+    </div>
+  </div>
+</section>
+<section id="formule" class="section">
+  <div class="container">
+    <span class="eyebrow">Formule importante</span>
+    <h2 class="section-title">Toate formulele cheie, organizate</h2>
+    <div class="formulas-grid" style="margin-top:32px;">
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Teoria cinetico-moleculară</div>
+        <div class="tex">pV = ν · R · T</div>
+        <div class="note">Ecuația de stare a gazului ideal</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Teoria cinetico-moleculară</div>
+        <div class="tex">p = n · k · T</div>
+        <div class="note">n = N/V — densitate de particule</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Termodinamică</div>
+        <div class="tex">ΔU = Q − L</div>
+        <div class="note">Principiul I</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Termodinamică</div>
+        <div class="tex">U = (i/2) · ν · R · T</div>
+        <div class="note">i — grade de libertate</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Stări de agregare</div>
+        <div class="tex">Q = m · c · ΔT</div>
+        <div class="note">Încălzire/răcire fără tranziție</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Stări de agregare</div>
+        <div class="tex">Q_topire = m · λ</div>
+        <div class="note">Căldură latentă de topire</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Electrostatică</div>
+        <div class="tex">F = k · |q₁ · q₂| / r²</div>
+        <div class="note">Legea lui Coulomb</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Electrostatică</div>
+        <div class="tex">E = F/q = k · |Q|/r²</div>
+        <div class="note">Intensitatea câmpului</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Curent electric</div>
+        <div class="tex">I = ΔQ / Δt</div>
+        <div class="note">Intensitatea curentului</div>
+      </div>
+      <div class="formula">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#0E7490;font-size:11px;margin-bottom:6px;">Curent electric</div>
+        <div class="tex">U = I · R</div>
+        <div class="note">Legea lui Ohm (porțiune)</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="experimente" class="section section-alt">
+  <div class="container">
+    <span class="eyebrow">Experimente & aplicații</span>
+    <h2 class="section-title">Fizica din viața de zi cu zi</h2>
+    <div class="experiments-grid" style="grid-template-columns:repeat(3,1fr);margin-top:32px;">
+      <article class="exp">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#1D4ED8;font-size:11px;margin-bottom:6px;">Teoria cinetico-moleculară</div>
+        <h4>Mișcarea browniană</h4>
+        <p>Particule fine de polen suspendate în apă se mișcă haotic — vizualizare directă a ciocnirilor cu moleculele de apă.</p>
+      </article>
+      <article class="exp">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#1D4ED8;font-size:11px;margin-bottom:6px;">Termodinamică</div>
+        <h4>Pompa de bicicletă încălzită</h4>
+        <p>La pomparea aerului, pompa se încălzește — lucru mecanic transformat în creștere de energie internă (ΔU = −L, când Q ≈ 0).</p>
+      </article>
+      <article class="exp">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#1D4ED8;font-size:11px;margin-bottom:6px;">Stări de agregare</div>
+        <h4>Topirea gheții</h4>
+        <p>Adaugă gheață în apă caldă; temperatura amestecului scade până când toată gheața s-a topit. Energia este consumată pentru tranziția de fază.</p>
+      </article>
+      <article class="exp">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#1D4ED8;font-size:11px;margin-bottom:6px;">Electrostatică</div>
+        <h4>Bagheta electrizată</h4>
+        <p>O baghetă de plastic frecată cu lână atrage bucățele mici de hârtie — efect al sarcinii statice acumulate.</p>
+      </article>
+      <article class="exp">
+        <div class="note" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:#1D4ED8;font-size:11px;margin-bottom:6px;">Curent electric</div>
+        <h4>Bec + baterie</h4>
+        <p>Schimbând tensiunea bateriei observi că intensitatea curentului prin bec crește proporțional (legea lui Ohm).</p>
+      </article>
+    </div>
+    <style>@media(max-width:900px){#experimente .experiments-grid{grid-template-columns:1fr!important}}</style>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px;">
+          <span class="logo-mark">⚛</span>
+          <span class="logo-text"><span class="logo-name">FiziMate</span></span>
+        </div>
+        <p style="color:#475569;font-size:14px;max-width:420px;line-height:1.6;">
+          Platformă educațională modernă pentru fizica de clasa a 11-a. Teorie clară, formule organizate și quiz-uri pentru a te pregăti de teste cu încredere.
+        </p>
+      </div>
+      <div>
+        <h4>Capitole</h4>
+        <ul>
+          <li><a href="#cap-cinetica">Teoria cinetico-moleculară</a></li>
+          <li><a href="#cap-termo">Termodinamică</a></li>
+          <li><a href="#cap-stari">Stări de agregare</a></li>
+          <li><a href="#cap-electrostatica">Electrostatică</a></li>
+          <li><a href="#cap-curent">Curent electric</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resurse</h4>
+        <ul>
+          <li><a href="#formule">Toate formulele</a></li>
+          <li><a href="#experimente">Experimente</a></li>
+          <li><a href="#how">Cum înveți</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 FiziMate · Construit pentru elevii curioși · 100% HTML + CSS</div>
+  </div>
+</footer>
+    </main>
+    <div id="root"></div>
+  </body>
 </html>
